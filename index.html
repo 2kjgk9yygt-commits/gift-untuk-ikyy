@@ -115,9 +115,21 @@ function hearts(){setInterval(()=>{const e=document.createElement("div");e.class
 const photoInput=document.getElementById("photoInput");
 photoInput.addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const img=document.getElementById("photo");img.src=URL.createObjectURL(f);img.classList.remove("hidden")});
 const music=document.getElementById("music"), musicBtn=document.getElementById("musicBtn");
-document.getElementById("musicInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;music.src=URL.createObjectURL(f);music.play().then(()=>musicBtn.textContent="Ⅱ Jeda musik").catch(()=>{});});
-musicBtn.addEventListener("click",async()=>{if(!music.src){alert("Pilih file musik dulu lewat tombol 'Pilih musik sendiri' ya 💙");return;}if(music.paused){try{await music.play();musicBtn.textContent="Ⅱ Jeda musik"}catch(e){alert("Musiknya belum bisa diputar. Coba pilih file audio lain.")}}else{music.pause();musicBtn.textContent="♫ Putar musik"}});
-render();
+music.src = "./ssstik.io_1798727466281.mp3";
+
+musicBtn.addEventListener("click",async()=>{
+  if(music.paused){
+    try{
+      await music.play();
+      musicBtn.textContent="Ⅱ Jeda musik";
+    }catch(e){
+      alert("Coba tekan tombol musik sekali lagi ya 💙");
+    }
+  }else{
+    music.pause();
+    musicBtn.textContent="♫ Putar musik";
+  }
+});
 </script>
 </body>
 </html>
